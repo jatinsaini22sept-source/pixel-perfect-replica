@@ -15,7 +15,7 @@ type Palette = {
 function readPalette(el: HTMLElement | null): Palette {
   const fallback: Palette = {
     node: "#b6bac6",
-    nodeStrong: "#e9a martes",
+    nodeStrong: "#eda75a",
     link: "rgba(180,185,200,0.2)",
     linkStrong: "rgba(240,180,110,0.7)",
     label: "#e8eaf0",
