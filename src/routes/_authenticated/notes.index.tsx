@@ -9,7 +9,7 @@ import { useInvalidateWorkspace, useWorkspace } from "@/hooks/useWorkspace";
 import { createNote, deleteNote, updateNote } from "@/lib/kovi-api";
 import { plainText } from "@/lib/markdown";
 
-export const Route = createFileRoute("/_authenticated/notes")({
+export const Route = createFileRoute("/_authenticated/notes/")({
   head: () => ({
     meta: [
       { title: "Notes — KOVI" },
