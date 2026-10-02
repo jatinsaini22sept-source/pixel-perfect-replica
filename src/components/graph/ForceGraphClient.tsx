@@ -38,12 +38,12 @@ export type ForceGraphClientProps = {
   data: KoviGraphData;
   width: number;
   height: number;
-  selectedId?: string | null;
-  highlightIds?: string[];
-  onSelect?: (node: KoviNode | null) => void;
-  labelMode?: "hover" | "hubs" | "all";
-  interactive?: boolean;
-  zoomOnSelect?: boolean;
+  selectedId?: string | null | undefined;
+  highlightIds?: string[] | undefined;
+  onSelect?: (node: KoviNode | null) => void | undefined;
+  labelMode?: "hover" | "hubs" | "all" | undefined;
+  interactive?: boolean | undefined;
+  zoomOnSelect?: boolean | undefined;
 };
 
 export default function ForceGraphClient({
@@ -99,7 +99,7 @@ export default function ForceGraphClient({
   useEffect(() => {
     const graph = graphRef.current;
     if (!graph) return;
-    graph.d3Force("charge")?.strength(-90);
+    graph.d3Force("charge")?.["strength"](-90);
     const linkForce = graph.d3Force("link") as
       | { distance: (fn: (link: KoviLink) => number) => void }
       | undefined;

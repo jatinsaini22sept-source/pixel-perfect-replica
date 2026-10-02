@@ -4,10 +4,10 @@ export type KoviNode = {
   id: string;
   label: string;
   kind: GraphKind;
-  size?: number;
-  cluster?: string;
-  blurb?: string;
-  meta?: Record<string, unknown>;
+  size?: number | undefined;
+  cluster?: string | undefined;
+  blurb?: string | undefined;
+  meta?: Record<string, unknown> | undefined;
   /** injected by the force engine */
   x?: number;
   y?: number;
@@ -18,8 +18,8 @@ export type KoviNode = {
 export type KoviLink = {
   source: string | KoviNode;
   target: string | KoviNode;
-  strength?: number;
-  kind?: "note-concept" | "note-note" | "concept-concept";
+  strength?: number | undefined;
+  kind?: "note-concept" | "note-note" | "concept-concept" | undefined;
 };
 
 export type KoviGraphData = { nodes: KoviNode[]; links: KoviLink[] };

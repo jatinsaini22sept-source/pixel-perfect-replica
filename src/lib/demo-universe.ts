@@ -8,7 +8,7 @@ export type DemoNode = {
   label: string;
   cluster: string;
   size: number;
-  blurb?: string;
+  blurb?: string | undefined;
 };
 
 export type DemoLink = { source: string; target: string; strength?: number };
