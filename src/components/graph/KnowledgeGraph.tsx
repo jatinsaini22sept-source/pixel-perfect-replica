@@ -7,7 +7,7 @@ const ForceGraphClient = lazy(() => import("./ForceGraphClient"));
 export type KnowledgeGraphProps = {
   data: KoviGraphData;
   selectedId?: string | null;
-  highlightIds?: string[];
+  highlightIds?: string[] | undefined;
   onSelect?: (node: KoviNode | null) => void;
   labelMode?: "hover" | "hubs" | "all";
   interactive?: boolean | undefined;
