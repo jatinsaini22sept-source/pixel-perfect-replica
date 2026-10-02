@@ -33,7 +33,7 @@ const TOOLS = [
   { icon: CheckSquare, label: "Checkbox", wrap: ["- [ ] ", ""], line: true },
   { icon: Link2, label: "Link", wrap: ["[", "](https://)"] },
   { icon: Code, label: "Code block", wrap: ["```\n", "\n```"] },
-] as const;
+] as const satisfies readonly { label: string; wrap: readonly [string, string]; line?: boolean }[];
 
 export function NoteEditor({ title, content, concepts, saving, savedAt, onChange }: Props) {
   const areaRef = useRef<HTMLTextAreaElement>(null);
@@ -51,7 +51,7 @@ export function NoteEditor({ title, content, concepts, saving, savedAt, onChange
     area.style.height = `${Math.max(area.scrollHeight, 320)}px`;
   }, [content, preview]);
 
-  function applyTool(tool: (typeof TOOLS)[number]) {
+  function applyTool(tool: { wrap: readonly [string, string]; line?: boolean }) {
     const area = areaRef.current;
     if (!area) return;
     const start = area.selectionStart;

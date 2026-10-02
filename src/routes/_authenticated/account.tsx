@@ -27,9 +27,9 @@ function AccountPage() {
   const [next, setNext] = useState("");
 
   async function changePassword() {
-    if (next.length < 8) return toast.error("Use at least 8 characters.");
+    if (next.length < 8) { toast.error("Use at least 8 characters."); return; }
     const { error } = await supabase.auth.updateUser({ password: next, current_password: current } as never);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setCurrent("");
     setNext("");
     toast.success("Password updated.");

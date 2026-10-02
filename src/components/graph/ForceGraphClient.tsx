@@ -99,7 +99,7 @@ export default function ForceGraphClient({
   useEffect(() => {
     const graph = graphRef.current;
     if (!graph) return;
-    graph.d3Force("charge")?.strength(-90);
+    graph.d3Force("charge")?.["strength"](-90);
     const linkForce = graph.d3Force("link") as
       | { distance: (fn: (link: KoviLink) => number) => void }
       | undefined;
