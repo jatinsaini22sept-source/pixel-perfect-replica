@@ -9,10 +9,10 @@ export type KoviNode = {
   blurb?: string | undefined;
   meta?: Record<string, unknown> | undefined;
   /** injected by the force engine */
-  x?: number | undefined;
-  y?: number | undefined;
-  vx?: number | undefined;
-  vy?: number | undefined;
+  x?: number;
+  y?: number;
+  vx?: number;
+  vy?: number;
 };
 
 export type KoviLink = {
