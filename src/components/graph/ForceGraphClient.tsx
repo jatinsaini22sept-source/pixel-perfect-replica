@@ -38,12 +38,12 @@ export type ForceGraphClientProps = {
   data: KoviGraphData;
   width: number;
   height: number;
-  selectedId?: string | null;
-  highlightIds?: string[];
-  onSelect?: (node: KoviNode | null) => void;
-  labelMode?: "hover" | "hubs" | "all";
-  interactive?: boolean;
-  zoomOnSelect?: boolean;
+  selectedId?: string | null | undefined;
+  highlightIds?: string[] | undefined;
+  onSelect?: (node: KoviNode | null) => void | undefined;
+  labelMode?: "hover" | "hubs" | "all" | undefined;
+  interactive?: boolean | undefined;
+  zoomOnSelect?: boolean | undefined;
 };
 
 export default function ForceGraphClient({

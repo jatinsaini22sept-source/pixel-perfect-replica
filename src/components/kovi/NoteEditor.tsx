@@ -33,7 +33,7 @@ const TOOLS = [
   { icon: CheckSquare, label: "Checkbox", wrap: ["- [ ] ", ""], line: true },
   { icon: Link2, label: "Link", wrap: ["[", "](https://)"] },
   { icon: Code, label: "Code block", wrap: ["```\n", "\n```"] },
-] as const satisfies readonly { label: string; wrap: readonly [string, string]; line?: boolean }[];
+] as const satisfies readonly { icon: unknown; label: string; wrap: readonly [string, string]; line?: boolean }[];
 
 export function NoteEditor({ title, content, concepts, saving, savedAt, onChange }: Props) {
   const areaRef = useRef<HTMLTextAreaElement>(null);
